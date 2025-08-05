@@ -1,83 +1,56 @@
-// Base Cosmic object interface
-export interface CosmicObject {
+export interface Post {
   id: string;
-  slug: string;
   title: string;
-  content?: string;
-  metadata: Record<string, any>;
-  type: string;
+  slug: string;
   created_at: string;
-  modified_at: string;
-  status?: string;
-  published_at?: string;
-  thumbnail?: string;
-}
-
-// Post interface matching your content model
-export interface Post extends CosmicObject {
-  type: 'posts';
   metadata: {
-    title?: string;
-    excerpt?: string;
-    content?: string;
-    featured_image?: {
-      url: string;
+    excerpt: string;
+    featured_image: {
       imgix_url: string;
     };
-    author?: Author;
-    category?: Category;
-    published?: boolean;
+    author: Author;
+    category: Category;
+    content: string;
+    reading_time: number;
   };
 }
 
-// Author interface matching your content model
-export interface Author extends CosmicObject {
-  type: 'authors';
+export interface Author {
+  id: string;
+  title: string;
+  slug: string;
   metadata: {
-    name?: string;
-    bio?: string;
-    profile_photo?: {
-      url: string;
-      imgix_url: string;
-    };
-    instagram?: string;
-    website?: string;
-  };
-}
-
-// Category interface matching your content model
-export interface Category extends CosmicObject {
-  type: 'categories';
-  metadata: {
-    name?: string;
-    description?: string;
-    featured_image?: {
-      url: string;
+    bio: string;
+    avatar: {
       imgix_url: string;
     };
   };
 }
 
-// API response types
-export interface CosmicResponse<T> {
-  objects: T[];
-  total: number;
-  limit?: number;
-  skip?: number;
+export interface Category {
+  id: string;
+  title: string;
+  slug: string;
+  metadata: {
+    description: string;
+    color: string;
+  };
 }
 
-// Type guards for runtime validation
-export function isPost(obj: CosmicObject): obj is Post {
-  return obj.type === 'posts';
+export interface ContactFormData {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
 }
 
-export function isAuthor(obj: CosmicObject): obj is Author {
-  return obj.type === 'authors';
+export interface EmailTemplateProps {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
 }
 
-export function isCategory(obj: CosmicObject): obj is Category {
-  return obj.type === 'categories';
+export interface ConfirmationEmailProps {
+  name: string;
 }
-
-// Utility types
-export type PostStatus = 'published' | 'draft';
