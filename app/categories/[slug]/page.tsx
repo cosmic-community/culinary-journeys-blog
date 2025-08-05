@@ -49,23 +49,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const posts = await getCategoryPosts(category.id)
+  const categoryName = category.metadata?.name || category.title
 
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-6xl mx-auto">
         {/* Category Header */}
         <div className="text-center mb-12">
-          {category.metadata.featured_image && (
+          {category.metadata?.featured_image && (
             <div className="relative h-64 mb-8 rounded-lg overflow-hidden">
               <img
                 src={`${category.metadata.featured_image.imgix_url}?w=1200&h=400&fit=crop&auto=format,compress`}
-                alt={category.metadata.name}
+                alt={categoryName}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
                 <div className="text-center text-white">
                   <h1 className="text-4xl font-bold mb-4">
-                    {category.metadata.name}
+                    {categoryName}
                   </h1>
                   {category.metadata.description && (
                     <p className="text-xl max-w-2xl">
@@ -77,10 +78,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </div>
           )}
           
-          {!category.metadata.featured_image && (
+          {!category.metadata?.featured_image && (
             <>
               <h1 className="text-4xl font-bold text-gray-900 mb-4">
-                {category.metadata.name}
+                {categoryName}
               </h1>
               {category.metadata.description && (
                 <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -96,7 +97,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <>
             <div className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-900">
-                {posts.length} {posts.length === 1 ? 'Article' : 'Articles'} in {category.metadata.name}
+                {posts.length} {posts.length === 1 ? 'Article' : 'Articles'} in {categoryName}
               </h2>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -135,9 +136,11 @@ export async function generateMetadata({ params }: CategoryPageProps) {
     }
   }
 
+  const categoryName = category.metadata?.name || category.title
+
   return {
-    title: `${category.metadata.name} - Culinary Journeys`,
-    description: category.metadata.description || `Explore articles about ${category.metadata.name} and discover amazing culinary experiences.`,
+    title: `${categoryName} - Culinary Journeys`,
+    description: category.metadata.description || `Explore articles about ${categoryName} and discover amazing culinary experiences.`,
   }
 }
 

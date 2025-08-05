@@ -13,6 +13,9 @@ export default function PostCard({ post }: PostCardProps) {
     day: 'numeric'
   })
 
+  const categoryName = post.metadata.category?.metadata?.name || post.metadata.category?.title
+  const authorName = post.metadata.author?.metadata?.name || post.metadata.author?.title
+
   return (
     <article className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
       {/* Featured Image */}
@@ -30,12 +33,12 @@ export default function PostCard({ post }: PostCardProps) {
 
       <div className="p-6">
         {/* Category */}
-        {post.metadata.category && (
+        {post.metadata.category && categoryName && (
           <Link 
             href={`/categories/${post.metadata.category.slug}`}
             className="inline-block text-sm font-medium text-primary-600 hover:text-primary-700 mb-2"
           >
-            {post.metadata.category.metadata?.name || post.metadata.category.title}
+            {categoryName}
           </Link>
         )}
 
@@ -64,13 +67,13 @@ export default function PostCard({ post }: PostCardProps) {
               <time dateTime={post.created_at}>{publishedDate}</time>
             </div>
             
-            {post.metadata.author && (
+            {post.metadata.author && authorName && (
               <Link 
                 href={`/authors/${post.metadata.author.slug}`}
                 className="flex items-center gap-1 hover:text-primary-600 transition-colors"
               >
                 <User className="w-4 h-4" />
-                <span>{post.metadata.author.metadata?.name || post.metadata.author.title}</span>
+                <span>{authorName}</span>
               </Link>
             )}
           </div>

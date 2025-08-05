@@ -13,6 +13,9 @@ export default function HeroSection({ post }: HeroSectionProps) {
     day: 'numeric'
   })
 
+  const categoryName = post.metadata.category?.metadata?.name || post.metadata.category?.title
+  const authorName = post.metadata.author?.metadata?.name || post.metadata.author?.title
+
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -30,12 +33,12 @@ export default function HeroSection({ post }: HeroSectionProps) {
       {/* Content */}
       <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
         {/* Category */}
-        {post.metadata.category && (
+        {post.metadata.category && categoryName && (
           <Link 
             href={`/categories/${post.metadata.category.slug}`}
             className="inline-block text-sm font-medium text-primary-300 hover:text-primary-200 mb-4 uppercase tracking-wide"
           >
-            {post.metadata.category.metadata?.name || post.metadata.category.title}
+            {categoryName}
           </Link>
         )}
 
@@ -58,10 +61,10 @@ export default function HeroSection({ post }: HeroSectionProps) {
             <time dateTime={post.created_at}>{publishedDate}</time>
           </div>
           
-          {post.metadata.author && (
+          {post.metadata.author && authorName && (
             <div className="flex items-center gap-2">
               <User className="w-4 h-4" />
-              <span>{post.metadata.author.metadata?.name || post.metadata.author.title}</span>
+              <span>{authorName}</span>
             </div>
           )}
         </div>

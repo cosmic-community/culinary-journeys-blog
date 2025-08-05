@@ -53,6 +53,9 @@ export default async function PostPage({ params }: PostPageProps) {
     day: 'numeric'
   })
 
+  const authorName = post.metadata.author?.metadata?.name || post.metadata.author?.title
+  const categoryName = post.metadata.category?.metadata?.name || post.metadata.category?.title
+
   return (
     <article className="min-h-screen bg-white">
       {/* Hero Image */}
@@ -88,23 +91,23 @@ export default async function PostPage({ params }: PostPageProps) {
                 <time dateTime={post.created_at}>{publishedDate}</time>
               </div>
               
-              {post.metadata.author && (
+              {post.metadata.author && authorName && (
                 <Link 
                   href={`/authors/${post.metadata.author.slug}`}
                   className="flex items-center gap-2 hover:text-primary-600 transition-colors"
                 >
                   <User className="w-4 h-4" />
-                  <span>{post.metadata.author.metadata?.name || post.metadata.author.title}</span>
+                  <span>{authorName}</span>
                 </Link>
               )}
               
-              {post.metadata.category && (
+              {post.metadata.category && categoryName && (
                 <Link 
                   href={`/categories/${post.metadata.category.slug}`}
                   className="flex items-center gap-2 hover:text-primary-600 transition-colors"
                 >
                   <Tag className="w-4 h-4" />
-                  <span>{post.metadata.category.metadata?.name || post.metadata.category.title}</span>
+                  <span>{categoryName}</span>
                 </Link>
               )}
             </div>
@@ -112,16 +115,16 @@ export default async function PostPage({ params }: PostPageProps) {
             {/* Author Card */}
             {post.metadata.author && (
               <div className="flex items-center gap-4 p-6 bg-gray-50 rounded-lg mb-8">
-                {post.metadata.author.metadata?.profile_photo && (
+                {(post.metadata.author.metadata?.profile_photo || post.metadata.author.metadata?.avatar) && (
                   <img
-                    src={`${post.metadata.author.metadata.profile_photo.imgix_url}?w=80&h=80&fit=crop&auto=format,compress`}
-                    alt={post.metadata.author.metadata?.name || post.metadata.author.title}
+                    src={`${(post.metadata.author.metadata.profile_photo || post.metadata.author.metadata.avatar).imgix_url}?w=80&h=80&fit=crop&auto=format,compress`}
+                    alt={authorName || 'Author'}
                     className="w-16 h-16 rounded-full object-cover"
                   />
                 )}
                 <div>
                   <h3 className="font-semibold text-gray-900">
-                    {post.metadata.author.metadata?.name || post.metadata.author.title}
+                    {authorName}
                   </h3>
                   {post.metadata.author.metadata?.bio && (
                     <p className="text-sm text-gray-600 mt-1">

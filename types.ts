@@ -12,6 +12,7 @@ export interface Post {
     category: Category;
     content: string;
     reading_time: number;
+    published: boolean;
   };
 }
 
@@ -24,6 +25,12 @@ export interface Author {
     avatar: {
       imgix_url: string;
     };
+    name?: string;
+    profile_photo?: {
+      imgix_url: string;
+    };
+    instagram?: string;
+    website?: string;
   };
 }
 
@@ -34,6 +41,10 @@ export interface Category {
   metadata: {
     description: string;
     color: string;
+    name?: string;
+    featured_image?: {
+      imgix_url: string;
+    };
   };
 }
 
@@ -53,4 +64,11 @@ export interface EmailTemplateProps {
 
 export interface ConfirmationEmailProps {
   name: string;
+}
+
+export interface CosmicResponse<T> {
+  objects: T[];
+  object: T;
+  total: number;
+  pages: number;
 }
